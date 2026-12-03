@@ -4,7 +4,7 @@
 
 DeckVM sets up Windows in a virtual machine on SteamOS, wraps it in a simple app window, and adds guided tools for the jobs that usually need Windows, such as updating an Xbox controller's firmware. It is built and tested on the Steam Deck (LCD and OLED). It is made for tools and light desktop apps, not for games.
 
-[![DeckVM setup screen showing the choice of Windows versions](images/deckvm-setup.webp)](https://nerdzap.com/tools/deckvm/)
+[![DeckVM running Windows 11 on a Steam Deck](images/deckvm-ready.webp)](https://nerdzap.com/tools/deckvm/)
 
 ## ⬇️ Download and Instructions
 
@@ -18,11 +18,17 @@ Full guide (requirements, controller update steps, USB passthrough, troubleshoot
 - **Seven Windows choices:** Windows 11 Pro, Windows 11 LTSC, Tiny11, Tiny11 Core, Windows 10 Pro, Windows 10 LTSC and Tiny10.
 - **Guided Xbox controller update:** hands your controller to Windows, keeps it attached while it restarts, walks you through Microsoft's Xbox Accessories app, then gives it back to SteamOS.
 - **USB passthrough:** give one or more USB devices to Windows from a friendly list, and get them all back when you stop.
-- **No password for Windows:** Windows runs in normal user mode. Your Deck password is only asked for once, when a USB session starts.
+- **User mode, not admin:** Windows runs with your normal permissions, so running it does not need your Deck password. The Deck password is only asked for once, when a USB session starts. Windows itself has a separate login (user and password both `deckvm`, shown in DeckVM's Settings).
 - **Shared folder:** a folder on your Deck appears in Windows as the `Z:` drive.
 - **Reports and self-checks:** one button makes a report for troubleshooting, and a built-in self-test checks DeckVM on your Deck.
 - **Clean removal:** delete only the Windows disk, or everything DeckVM added. SteamOS is left untouched.
 - **Free:** no sign-up, no limits, no tracking.
+
+### Screenshots
+
+| Give USB devices to Windows | Settings |
+| --- | --- |
+| ![DeckVM USB devices panel listing a controller and other devices to give to the running Windows](images/deckvm-usb-devices.webp) | ![DeckVM Settings panel with memory, CPU and disk sliders and the Advanced options](images/deckvm-settings.webp) |
 
 ### Requirements
 
@@ -35,6 +41,8 @@ DeckVM is one plain-text bash script (`deckvm.sh`) that you can read before you 
 ```bash
 sha256sum -c SHA256SUMS
 ```
+
+The 1.0.0 script was scanned on [VirusTotal](https://www.virustotal.com/gui/file/623a667b9a187bff7c311d2a906160e405a1c977751185a18a109a76aa3f33bc): no security vendor flagged it (0 of 61 at the time of scanning).
 
 DeckVM downloads files, asks for administrator rights for USB sessions and talks to USB devices, all on purpose, so shell-script heuristics in online scanners can flag it. Please read it first. It sends no information about you or your Deck to NerdZap. Its window runs on your Deck only (`127.0.0.1`) and is protected by a random token.
 
