@@ -30,6 +30,10 @@ Full guide (requirements, controller update steps, USB passthrough, troubleshoot
 | --- | --- |
 | ![DeckVM USB devices panel listing a controller and other devices to give to the running Windows](images/deckvm-usb-devices.webp) | ![DeckVM Settings panel with memory, CPU and disk sliders and the Advanced options](images/deckvm-settings.webp) |
 
+### Why it is not for games
+
+Windows in DeckVM has no graphics card. The Deck has a single GPU and SteamOS uses it to draw your screen, so DeckVM does not hand it to Windows. Windows draws everything in software on the Deck's CPU, which is shared with SteamOS and the DeckVM window. That is fine for firmware updaters and light Windows-only apps, but anything graphically busy is slow: in our testing a demanding mobile game used about three to five CPU cores just to draw itself and still stuttered, and more memory or cores did not help. For games, use Steam with Proton, or dual-boot Windows with [WinZapGo](https://github.com/NerdZap/WinZapGo).
+
 ### Requirements
 
 A Steam Deck running SteamOS in Desktop Mode, about 40 GB of free space (50 GB or more is safer), 3 to 10 GB of memory to give Windows, and an internet connection for the first setup. KVM, Podman and Python 3.10+ are included in SteamOS. Gaming Mode is not supported yet.
